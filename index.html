@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Marharyta Andreieva</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Your stylesheet -->
+    <link rel="stylesheet" href="css/my-styles.css">
+    
+    <!-- Optional Google Fonts -->
+    <!--
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    -->
+</head>
+
+<body>
+<div>
+
+    <!-- ===== HEADER TOP BAR ===== -->
+    <header class="w3-container header">
+    <div class="header-inner">
+        <h1 class="logo-title">Margo Andreieva Portfolio</h1>
+
+        <!-- Hamburger button -->
+        <div class="hamburger" onclick="toggleMenu()">
+            &#9776;  <!-- Hamburger icon -->
+        </div>
+
+        <!-- Navigation -->
+        <nav id="mainMenu" class="nav-menu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="motiongraphics.html">Motion Graphics</a></li>
+                <li><a href="illustration.html">Illustration</a></li>
+                <li><a href="graphicdesign.html">Graphic Design</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <div class="w3-container">
+        <h1>About Me</h1>
+        <p>Hello! I'm Marharyta Andreieva, a passionate graphic designer and illustrator based in Brooklyn, NY. 
+            I specialize in creating visually compelling designs that tell a story and captivate audiences. 
+            With a background in fine arts and digital media, I bring a unique blend of creativity and technical skills to every project I undertake.
+        </p>
+    </div>
+    <section class="w3-container">
+        <br>
+        <h3>Highlights of my work</h3>
+        <p>These are some of my graphic design projects and illustrations that I created over the past year. My favorite piece is the 
+            <b>Jazz Illustration</b>, one of my most recent works. The bar depicted in the artwork is a real place located in 
+            <i>Williamsburg</i>, which inspired the atmosphere and details of the piece. I used 
+            <i>watercolor and colored pencils</i> to bring the scene to life, capturing the warm, vibrant energy of live jazz 
+            and the cozy mood of the bar.
+        </p>
+    </section>
+    <!-- ===== NEW SLIDESHOW SECTION (Featured Work) ===== -->
+<section class="featured-section w3-container">
+  <h2>Featured Work</h2>
+
+  <!-- Slideshow container -->
+  <div class="slideshow-container">
+
+    <!-- Slide 1 — Motion Graphics -->
+    <div class="mySlides fade">
+      <div class="numbertext">1 / 3</div>
+      <img src="assets/jazz_illustration-300dpi.jpg" style="width:100%" alt="">
+      <div class="text">Motion Graphics</div>
+    </div>
+
+    <!-- Slide 2 — Illustration -->
+    <div class="mySlides fade">
+      <div class="numbertext">2 / 3</div>
+      <img src="assets/jazz_illustration-300dpi.jpg" style="width:100%" alt="">
+      <div class="text">Illustration</div>
+    </div>
+
+    <!-- Slide 3 — Graphic Design -->
+    <div class="mySlides fade">
+      <div class="numbertext">3 / 3</div>
+      <img src="assets/concord_drugs_bc-300dpi.jpg" style="width:100%" alt="">
+      <div class="text">Graphic Design</div>
+    </div>
+
+    <!-- Buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <!-- Dots -->
+  <div style="text-align:center; margin-top:10px;">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+  </div>
+</section>
+
+    <!-- ===== FOOTER ===== -->
+   <footer class="footer">
+
+    <div class="footer-social">
+        <a href="https://instagram.com/margoraccoon" target="_blank">
+            Instagram: @margoraccoon
+        </a>
+
+        <a href="mailto:andeyevamargo2812@gmail.com">
+            Email: andeyevamargo2812@gmail.com
+        </a>
+
+        <a href="https://www.linkedin.com/" target="_blank">
+            LinkedIn Profile
+        </a>
+        <p>&copy; 2025 Marharyta Andreieva</p>
+    </div>
+</footer>
+
+</div>
+
+
+<!-- Slideshow JavaScript -->
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/prev controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail image controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  
+  if (n > slides.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = slides.length}
+  
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  
+  slides[slideIndex - 1].style.display = "block";  
+  dots[slideIndex - 1].className += " active";
+}
+</script>
+
+</body>
+</html>
